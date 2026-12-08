@@ -1,0 +1,8 @@
+# Sampling: temperature first, then truncation (top-k, top-p, relative min-p).
+strategy: sample
+temperature: 1.0
+top_k: null
+top_p: null
+min_p: 0.1              # keep tokens with p >= min_p * p_max
+max_new_tokens: 32
+stop_at_eos: true

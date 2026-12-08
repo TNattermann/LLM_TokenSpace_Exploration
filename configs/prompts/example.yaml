@@ -1,0 +1,6 @@
+# A prompt set. Add files next to this one and select with `prompts=<file name>`.
+entries:
+  - id: capital
+    text: "The capital of France is"
+  - id: arithmetic
+    text: "Question: What is 17 + 25?\nAnswer:"

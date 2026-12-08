@@ -1,0 +1,8 @@
+# SmolLM2 360M Instruct (Apache-2.0).
+name: smollm2-360m-instruct
+hf_id: HuggingFaceTB/SmolLM2-360M-Instruct
+revision: main
+dtype: float32
+device: auto
+chat_template: true
+trust_remote_code: false

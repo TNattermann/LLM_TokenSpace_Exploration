@@ -1,0 +1,22 @@
+# Main config. Each entry under `defaults` picks one file from a config group;
+# switch on the command line, e.g. `model=qwen2.5-0.5b-instruct decoding=sampling`.
+defaults:
+  - model: gpt2
+  - decoding: greedy
+  - prompts: example
+  - _self_
+
+seed: 0
+
+record:
+  top_k: 10               # candidates stored per step (ids, tokens, logits, probs)
+  save_full_logits: false # store raw float32 logits of every step (vocab-sized, can get large)
+
+hydra:
+  run:
+    dir: outputs/${now:%Y-%m-%d}/${now:%H-%M-%S}_${model.name}
+  sweep:
+    dir: outputs/multirun/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    subdir: ${hydra.job.num}_${model.name}
+  job:
+    chdir: false

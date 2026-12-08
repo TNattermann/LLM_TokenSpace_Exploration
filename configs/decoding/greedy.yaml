@@ -1,0 +1,8 @@
+# Greedy decoding (T = 0): argmax of the raw logits at every step.
+strategy: greedy
+temperature: 1.0        # unused for greedy
+top_k: null
+top_p: null
+min_p: null
+max_new_tokens: 32
+stop_at_eos: true

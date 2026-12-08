@@ -43,3 +43,7 @@ venv/
 .vscode/
 .idea/
 *.swp
+
+# --- Experiment outputs ---
+outputs/
+multirun/

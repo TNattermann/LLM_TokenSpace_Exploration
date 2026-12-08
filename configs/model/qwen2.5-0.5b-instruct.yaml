@@ -1,0 +1,8 @@
+# Qwen2.5 0.5B Instruct (Apache-2.0).
+name: qwen2.5-0.5b-instruct
+hf_id: Qwen/Qwen2.5-0.5B-Instruct
+revision: main
+dtype: float32
+device: auto
+chat_template: true
+trust_remote_code: false

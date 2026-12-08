@@ -1,0 +1,11 @@
+# @package _global_
+# Experiments bundle overrides into one file: `uv run tokenspace-run +experiment=smoke`.
+defaults:
+  - override /model: gpt2
+  - override /decoding: greedy
+
+decoding:
+  max_new_tokens: 8
+
+record:
+  top_k: 5

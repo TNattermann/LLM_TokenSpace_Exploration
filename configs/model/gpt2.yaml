@@ -1,0 +1,8 @@
+# GPT-2 small (124M). Base model, no chat template; fast on CPU, good for debugging.
+name: gpt2
+hf_id: openai-community/gpt2
+revision: main          # pin a commit hash for final experiments
+dtype: float32
+device: auto            # auto = cuda if available, else cpu; or cpu / cuda / mps
+chat_template: false
+trust_remote_code: false
