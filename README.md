@@ -65,3 +65,26 @@ while not gen.done:
 This machine is an Intel Mac, which pins `torch==2.2.2` (the last release with
 macOS x86_64 wheels). That in turn requires `numpy<2` and `transformers<5`
 (5.x needs torch >= 2.6). On a Linux or Apple-silicon machine these pins can be lifted.
+
+## Experiment: weakest token
+
+`uv run tokenspace-weakest` (config: `configs/weakest_token.yaml`) finds, for each
+prompt, the step of the greedy response whose alternative becomes reachable at
+the lowest temperature under relative min-p applied after temperature.
+
+Token j is admissible at temperature T iff p_j / p_max ≥ min_p. The softmax
+normaliser cancels in that ratio, which gives the closed form
+
+    T*_j = (z_max − z_j) / ln(1 / min_p)
+
+so the weakest token is the step with the smallest top-1/top-2 logit gap
+(`src/tokenspace/thresholds.py`). The run also checks T* against an iterative
+temperature sweep through the decoding code, and forces the alternative to show
+the response that becomes reachable above T*. Results go to
+`outputs/weakest_token/<date>/<time>_<model>/weakest_token.json`. Full write-up:
+[docs/experiments/01_weakest_token.md](docs/experiments/01_weakest_token.md).
+
+```bash
+uv run tokenspace-weakest model=qwen2.5-0.5b-instruct min_p=0.05
+uv run tokenspace-weakest -m min_p=0.01,0.05,0.1,0.2
+```

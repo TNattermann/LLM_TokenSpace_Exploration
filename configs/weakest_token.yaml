@@ -1,0 +1,32 @@
+# Experiment: weakest token of a greedy response and its threshold temperature.
+# Run with `uv run tokenspace-weakest`; override any value on the command line.
+defaults:
+  - model: gpt2
+  - prompts: example
+  - _self_
+
+seed: 0
+max_new_tokens: 32
+
+# Relative min-p applied after temperature: token j is admissible iff p_j / p_max >= min_p.
+min_p: 0.1
+
+show_top: 5               # decision points listed in the log, lowest T* first
+
+verify:                   # iterative check of the closed form on a temperature grid
+  enabled: true
+  t_min: 0.01
+  t_max: 5.0
+  num: 500
+
+branch:                   # force the alternative at the weakest step and continue greedily
+  enabled: true
+
+hydra:
+  run:
+    dir: outputs/weakest_token/${now:%Y-%m-%d}/${now:%H-%M-%S}_${model.name}
+  sweep:
+    dir: outputs/multirun/weakest_token/${now:%Y-%m-%d}/${now:%H-%M-%S}
+    subdir: ${hydra.job.num}_${model.name}_minp${min_p}
+  job:
+    chdir: false
