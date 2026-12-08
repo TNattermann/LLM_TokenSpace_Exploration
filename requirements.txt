@@ -1,0 +1,2 @@
+# Python dependencies (Python 3.12). Managed with uv: regenerate with
+#   uv export --no-hashes --format requirements-txt -o requirements.txt
